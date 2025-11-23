@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <section>
+    <h2>HackDay — Presentación del evento</h2>
+    <p>Fecha: 28-29 Noviembre</p>
+    <p>Lugar: Espacio Creativo — Ciudad</p>
+
+    <div class="card" style="margin-top:1rem;">
+      <h3>¿Qué vas a encontrar?</h3>
+      <ul>
+        <li>Mentores expertos</li>
+        <li>Desafíos por categorías</li>
+        <li>Premios y networking</li>
+      </ul>
+      <p style="margin-top:1rem;">
+        <a class="btn" href="{{ url_for('main.home') }}">Volver al inicio</a>
+      </p>
+    </div>
+  </section>
+{% endblock %}

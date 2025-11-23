@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Crear nuevo evento</h2>
+<form method="POST">
+  <input type="text" name="nombre" placeholder="Nombre del evento" required>
+  <textarea name="descripcion" placeholder="Descripción"></textarea>
+  <button type="submit">Crear</button>
+</form>
+{% endblock %}

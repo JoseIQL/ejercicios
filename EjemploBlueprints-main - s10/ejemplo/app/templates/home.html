@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <h1>Bienvenido a HackDay</h1>
+    <p>Fin de semana de hacking, charlas y desafíos. Ideá, construí y competí con otros devs.</p>
+    <div style="margin-top:1rem;">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    </div>
+
+    <div class="card">
+      <h3>Agenda rápida</h3>
+      <ul>
+        <li>10:00 — Apertura y keynotes</li>
+        <li>11:30 — Talleres prácticos</li>
+        <li>15:00 — Hackathon en equipos</li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="titulo-eventos">Eventos</h2>
+
+<div class="eventos-grid">
+  {% for e in eventos %}
+  <div class="evento-card">
+    <h3>{{ e.nombre }}</h3>
+    <p>{{ e.descripcion or "Sin descripción" }}</p>
+    <a class="btn-ver" href="{{ url_for('routes.ver_evento', evento_id=e.id) }}">
+      Ver detalles
+    </a>
+  </div>
+  {% else %}
+  <p>No hay eventos registrados.</p>
+  {% endfor %}
+</div>
+
+<div class="crear-evento">
+  <a class="btn-crear" href="{{ url_for('routes.crear_evento') }}">
+    ➕ Crear nuevo evento
+  </a>
+</div>
+{% endblock %}

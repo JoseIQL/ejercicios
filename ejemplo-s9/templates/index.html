@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chat de Turnos Médicos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+  <div class="chat-container">
+    <header>Chat para reservar turnos médicos</header>
+    <div id="chat-box"></div>
+
+    <div id="faq-container">
+      <strong>Preguntas frecuentes:</strong>
+      <div id="faq-buttons"></div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="input" placeholder="Escribí tu pregunta..." autocomplete="off" />
+      <button id="send">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById('chat-box');
+    const input = document.getElementById('input');
+    const sendBtn = document.getElementById('send');
+    const faqButtonsContainer = document.getElementById('faq-buttons');
+
+    const faq = [
+      "¿Cómo reservo un turno?",
+      "¿Cuál es el horario de atención?",
+      "¿Qué especialidades tienen disponibles?",
+      "¿Cómo cancelo un turno?"
+    ];
+
+    faq.forEach(q => {
+      const btn = document.createElement('button');
+      btn.textContent = q;
+      btn.onclick = () => {
+        input.value = q;
+        sendMessage();
+      };
+      faqButtonsContainer.appendChild(btn);
+    });
+
+    function addMessage(text, sender) {
+      const div = document.createElement('div');
+      div.classList.add('message', sender);
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      addMessage(prompt, 'user');
+      input.value = '';
+      input.disabled = true;
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({prompt})
+        });
+        const data = await res.json();
+        addMessage(data.response, 'bot');
+      } catch (error) {
+        addMessage("Error: No se pudo obtener respuesta del servidor.", 'bot');
+      } finally {
+        input.disabled = false;
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+  </script>
+</body>
+</html>

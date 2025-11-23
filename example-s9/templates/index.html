@@ -1,0 +1,30 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador de Reseñas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Clasificador de Reseñas</h1>
+        <form action="/predict" method="post">
+            <label for="review">Ingresa tu reseña</label>
+            <textarea id="review" name="review" required></textarea>
+            <button type="submit">Predecir</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>Reseña Predicha: {{ result }}</h2>
+        </div>
+        {% elif error %}
+        <div class="error">
+            <h2>{{ error }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

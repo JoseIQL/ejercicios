@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Imágenes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">FinTrack</div>
+    <nav class="nav">
+      <a href="{{ url_for('profile') }}">Perfil</a>
+      <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  {% if images %}
+  <section class="filter-section">
+    <h2>Filtrar por sección:</h2>
+    <div class="filter-buttons">
+      <button class="filter-btn" data-section="all">Todas</button>
+      {% for section in images.keys() %}
+        {% if section != 'carrousel' %}
+          <button class="filter-btn" data-section="{{ section }}">{{ section|capitalize }}</button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if 'carrousel' in images and images['carrousel'] %}
+  <section class="hero-slider">
+    <div class="slider-container">
+      {% for image in images['carrousel'] %}
+      <div class="slide fade">
+        <img src="{{ image.url }}" alt="Imagen del slider {{ loop.index }}">
+        {% if image.description %}
+        <div class="slide-text">{{ image.description }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <a class="prev">&#10094;</a>
+      <a class="next">&#10095;</a>
+    </div>
+  </section>
+  {% endif %}
+
+  <main class="main-content">
+    <h1 class="page-title">Galería de Imágenes</h1>
+
+    {% if images %}
+      {% for section, urls in images.items() %}
+        {% if section != 'carrousel' %}
+        <section class="gallery-section" data-section="{{ section }}">
+          <h2 class="gallery-title">{{ section|capitalize }} <span>({{ urls|length }})</span></h2>
+          <div class="gallery-grid">
+            {% for image in urls %}
+            <div class="gallery-card">
+              <img src="{{ image.url }}" alt="Imagen de {{ section }}">
+              {% if image.description %}
+                <p class="image-description">{{ image.description }}</p>
+              {% endif %}
+              {% if image.user_name %}
+              <p class="image-user">Subida por: {{ image.user_name }}</p>
+            {% endif %}
+            
+            </div>
+            
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <p class="no-images">No hay imágenes disponibles.</p>
+    {% endif %}
+
+    <section class="upload-section">
+      <h3>Subir nueva imagen</h3>
+      <form action="{{ url_for('s3_service.upload') }}" method="POST" enctype="multipart/form-data" class="upload-form">
+        <select name="folder">
+          <option value="banners">banners</option>
+          <option value="cards">cards</option>
+          <option value="carrousel">carrousel</option>
+          <option value="contacto">contacto</option>
+          <option value="uploads">uploads</option>
+        </select>
+        <input type="file" name="image" accept="image/*" required>
+        <input type="text" name="description" placeholder="Descripción de la imagen">
+        <button class="btn-primary" type="submit">Subir imagen</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 FinTrack. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+
+    let slideIndex = 0;
+    let slides = document.getElementsByClassName("slide");
+    const prev = document.querySelector(".prev");
+    const next = document.querySelector(".next");
+
+    function showSlides() {
+      if (!slides.length) return;
+      for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+      slideIndex++;
+      if (slideIndex > slides.length) slideIndex = 1;
+      slides[slideIndex - 1].style.display = "block";
+      setTimeout(showSlides, 4000);
+    }
+
+    if (prev && next) {
+      prev.addEventListener("click", () => {
+        slideIndex -= 2;
+        if (slideIndex < 0) slideIndex = slides.length - 1;
+        showSlides();
+      });
+      next.addEventListener("click", showSlides);
+    }
+
+    showSlides();
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const gallerySections = document.querySelectorAll('.gallery-section');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const section = btn.dataset.section;
+        gallerySections.forEach(sec => {
+          if (section === 'all' || sec.dataset.section === section) {
+            sec.style.display = 'block';
+          } else {
+            sec.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

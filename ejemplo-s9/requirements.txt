@@ -1,0 +1,5 @@
+Flask==2.3.2
+transformers==4.30.0
+huggingface_hub==0.16.4
+torch==2.0.1
+python-dotenv==1.0.0

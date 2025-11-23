@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Inicio - TravelTrack{% endblock %}
+
+{% block content %}
+
+<section class="hero" style="background-image: url('{{ url_for('static', filename='travel-hero.jpg') }}'); background-size: cover; background-position: center; padding: 6rem 2rem; color: white;">
+    <div class="hero-text">
+        <h1>Explorá el mundo con TravelTrack</h1>
+        <p>Gestioná tus experiencias de viaje, almacená fotos, y compartí tus aventuras de manera segura y divertida.</p>
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('auth.login') }}" class="btn-primary">Ingresar con Google</a>
+        {% else %}
+            <a href="{{ url_for('profile') }}" class="btn-primary">Ir a tu perfil</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="features">
+    <h2>¿Por qué usar TravelTrack?</h2>
+    <div class="feature-grid">
+        <div class="feature">
+            <h3>Guardá tus recuerdos</h3>
+            <p>Subí fotos de tus viajes y mantenelas organizadas en tu propio álbum digital.</p>
+        </div>
+        <div class="feature">
+            <h3>Planeá tus rutas</h3>
+            <p>Visualizá tus destinos, armá itinerarios y registrá tus aventuras en un panel interactivo.</p>
+        </div>
+        <div class="feature">
+            <h3>Acceso desde cualquier lugar</h3>
+            <p>Accedé a tu perfil y fotos desde cualquier dispositivo con internet, en cualquier momento.</p>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <h2>¿Cómo funciona TravelTrack?</h2>
+    <ol>
+        <li>Iniciá sesión con tu cuenta de Google.</li>
+        <li>Subí fotos y agregá reseñas de tus viajes.</li>
+        <li>Explorá y compartí tus aventuras desde tu perfil personal.</li>
+    </ol>
+</section>
+
+<section class="cta">
+    <h2>Empezá a registrar tus viajes hoy mismo</h2>
+    {% if not current_user.is_authenticated %}
+        <a href="{{ url_for('auth.login') }}" class="btn-primary">Comenzar</a>
+    {% else %}
+        <a href="{{ url_for('profile') }}" class="btn-primary">Ir a tu perfil</a>
+    {% endif %}
+</section>
+{% endblock %}

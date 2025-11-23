@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ evento.nombre }}</h2>
+<p>{{ evento.descripcion }}</p>
+
+<h3>Secciones</h3>
+<ul>
+  {% for s in evento.secciones %}
+    <li>{{ s.titulo }} ({{ s.hora_inicio }} - {{ s.hora_fin }})</li>
+  {% endfor %}
+</ul>
+
+<a href="{{ url_for('routes.nueva_seccion', evento_id=evento.id) }}">Agregar sección</a>
+{% endblock %}

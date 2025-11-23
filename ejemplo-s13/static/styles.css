@@ -1,0 +1,105 @@
+:root {
+    --bg-dark: #0f0f10;
+    --panel-dark: #1c1c1f;
+    --text-light: #eaeaea;
+    --border-muted: #2e2e32;
+    --accent: #4CAF50;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 40px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+}
+
+.accordion-button {
+    background-color: var(--panel-dark) !important;
+    color: var(--text-light) !important;
+    border: none;
+    font-size: 1.1rem;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--accent) !important;
+    color: white !important;
+}
+
+.accordion-item {
+    border: 1px solid var(--border-muted);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.accordion-body {
+    background-color: var(--panel-dark);
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    background-color: #181818;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+form {
+    margin-top: 60px;
+    text-align: center;
+}
+
+form h4 {
+    margin-bottom: 20px;
+    color: var(--bg-dark);
+}
+
+select, input[type=file] {
+    background-color: var(--panel-dark);
+    color: var(--text-light);
+    border: 1px solid var(--border-muted);
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+select:focus, input[type=file]:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.btn-success {
+    background-color: var(--accent);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn-success:hover {
+    background-color: #3e8e41;
+}

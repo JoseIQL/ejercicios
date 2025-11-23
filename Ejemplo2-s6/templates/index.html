@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> 
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</head>
+<body>
+    <section id="Usuarios">
+
+        <h1>Lista de usuario</h1>
+        <ul>
+            {%for elemento in lista %}
+            <li>{{elemento}}</li>
+            {%endfor%}
+            
+        </ul>
+        <a href="{{url_for('about')}}">about</a>
+    </section>
+    <section id="formulario">
+
+        <form action="submit" method="post">
+            
+            <label for="nombre">Nombre</label>
+            <input type="text" name="nombre" id="">
+            <label for="">Mail</label>
+            <input type="text" name="mail" id="">
+            <button>Enviar</button>
+        </form>
+    </section>
+</body>
+</html>

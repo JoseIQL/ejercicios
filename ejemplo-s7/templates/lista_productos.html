@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Productos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+    <h1>Lista de Productos</h1>
+
+    <ul>
+        {% for producto in productos %}
+            <li>
+                <strong>Nombre:</strong> {{ producto['nombre'] }}<br>
+                <strong>Precio:</strong> ${{ producto['precio'] }}<br>
+                <strong>Descripción:</strong> {{ producto['descripcion'] }}
+            </li>
+            <br>
+        {% else %}
+            <p>No hay productos agregados aún.</p>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="{{ url_for('index') }}">Agregar otro producto</a>
+</body>
+</html>

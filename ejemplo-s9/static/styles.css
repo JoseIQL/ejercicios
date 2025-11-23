@@ -1,0 +1,119 @@
+/* Reset y base */
+* {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f8fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .chat-container {
+    width: 400px;
+    max-width: 100%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: #0052cc;
+    color: white;
+    padding: 15px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  #chat-box {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #e9eff6;
+  }
+  .message {
+    max-width: 75%;
+    margin-bottom: 12px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    word-wrap: break-word;
+  }
+  /* Usuario (vos) */
+  .user {
+    background: #0052cc;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+  }
+  /* Bot */
+  .bot {
+    background: #f1f0f0;
+    color: #333;
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+  }
+  /* Input área */
+  .input-area {
+    display: flex;
+    border-top: 1px solid #ddd;
+    padding: 10px;
+    background: white;
+  }
+  #input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  #input:focus {
+    border-color: #0052cc;
+  }
+  #send {
+    margin-left: 10px;
+    background: #0052cc;
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 20px;
+    padding: 0 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  #send:hover {
+    background: #003d99;
+  }
+  /* FAQ Container */
+  #faq-container {
+    padding: 10px 15px;
+    background: white;
+    border-top: 1px solid #ddd;
+  }
+  #faq-container strong {
+    font-size: 1rem;
+    color: #333;
+  }
+  #faq-buttons button {
+    margin: 5px 5px 5px 0;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 15px;
+    background: #0052cc;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+  }
+  #faq-buttons button:hover {
+    background: #003d99;
+  }

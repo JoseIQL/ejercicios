@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Perfil - FinTrack{% endblock %}
+
+{% block content %}
+<div class="main-content">
+
+  <section class="profile-card">
+    <div class="profile-avatar">
+      <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="{{ user.name }}">
+    </div>
+    <h1>{{ user.name }}</h1>
+    <p class="email">{{ user.email }}</p>
+    <div class="profile-actions">
+      <a href="{{ url_for('logout') }}" class="btn-secondary">Cerrar sesión</a>
+    </div>
+  </section>
+
+
+  <section class="reviews-section">
+    <h2>Reseñas de viajes</h2>
+    <form id="review-form" method="POST" action="{{ url_for('add_review') }}">
+      <textarea name="text" id="review-text" placeholder="Escribí tu reseña..." required></textarea>
+      <button type="submit" class="btn-primary">Agregar reseña</button>
+    </form>
+
+    {% if reviews %}
+      <ul id="reviews-list">
+        {% for review in reviews %}
+          <li>{{ review.text }} - <strong>{{ review.sentiment }}</strong></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No hay reseñas todavía.</p>
+    {% endif %}
+
+    <canvas id="reviews-chart" width="400" height="200"></canvas>
+  </section>
+  <section class="translator-section">
+    <h2>Traductor de frases de viaje</h2>
+    <select id="travel-phrases">
+      <option value="¿Dónde está el baño?">¿Dónde está el baño?</option>
+      <option value="¿Cuánto cuesta?">¿Cuánto cuesta?</option>
+      <option value="Necesito ayuda">Necesito ayuda</option>
+      <option value="¿Cómo llego al aeropuerto?">¿Cómo llego al aeropuerto?</option>
+      <option value="¿Puedo pagar con tarjeta?">¿Puedo pagar con tarjeta?</option>
+    </select>
+    <div class="button-group">
+      <button id="btnTraducir" class="btn-primary">Traducir frase</button>
+      <button id="btnTraducirPagina" class="btn-secondary">Traducir todo</button>
+    </div>
+    <div id="resultado">El modelo se cargará al primer uso...</div>
+  </section>
+
+</div>
+
+<script type="module">
+import { pipeline } from "https://cdn.jsdelivr.net/npm/@xenova/transformers";
+
+let translatePipeline;
+
+async function cargarPipeline() {
+  if (!translatePipeline) {
+    document.getElementById("resultado").innerHTML = "Cargando modelo...";
+    translatePipeline = await pipeline("translation", "Xenova/nllb-200-distilled-600M");
+  }
+}
+
+async function traducirTexto() {
+  const texto = document.getElementById("travel-phrases").value;
+  if (!texto) return;
+  await cargarPipeline();
+  document.getElementById("resultado").innerHTML = "Traduciendo...";
+  const result = await translatePipeline(texto, { src_lang: "spa_Latn", tgt_lang: "eng_Latn" });
+  document.getElementById("resultado").innerHTML = `<strong>Traducción:</strong> ${result[0].translation_text}`;
+}
+
+document.getElementById("btnTraducir").addEventListener("click", traducirTexto);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+function updateChart() {
+  const reviews = Array.from(document.querySelectorAll('#reviews-list li'));
+  const counts = { POSITIVE: 0, NEGATIVE: 0, Neutral: 0 };
+
+  reviews.forEach(r => {
+    const label = r.querySelector('strong')?.textContent || 'Neutral';
+    counts[label] = (counts[label] || 0) + 1;
+  });
+
+  const ctx = document.getElementById("reviews-chart").getContext("2d");
+  if (window.reviewsChart) window.reviewsChart.destroy();
+  window.reviewsChart = new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ["Positivas", "Negativas", "Neutrales"],
+      datasets: [{
+        data: [counts.POSITIVE || 0, counts.NEGATIVE || 0, counts.Neutral || 0],
+        backgroundColor: ["#6b8e23", "#a0522d", "#777766"]
+      }]
+    },
+    options: { responsive: true }
+  });
+}
+updateChart();
+</script>
+{% endblock %}
